@@ -71,12 +71,12 @@ Same to [Pointcept](https://github.com/Pointcept/Pointcept), the training proces
 
 **Attention:** Note that a cricital difference from Pointcept is that most of data augmentation operations are conducted on GPU in this [file](/pointcept/custom/transform_tensor.py). Make sure `ToTensor` is before the augmentation operations.
 
-Download the pretrained 3D backbone from [GaussianCross](https://huggingface.co/RayYoh/GaussianCross/blob/main/pretrain-gs-v4-spunet-base/model/model_last.pth).
+Download the pretrained backbone to the repository root. [GaussianCross SpUNet weights](https://huggingface.co/RayYoh/GaussianCross/resolve/main/gaussiancross-spunet.pth)
 
 **ScanNet V2**
 ```bash
 # Load the pretrained model
-WEIGHT="path/to/downloaded/model/model_last.pth"
+WEIGHT="gaussiancross-spunet.pth"
 
 # Linear Probing
 CUDA_VISIBLE_DEVICES=0,1,2,3 sh scripts/train.sh -g 4 -d scannet -c semseg-spunet-base-lin -n semseg-spunet-base-lin -w $WEIGHT
