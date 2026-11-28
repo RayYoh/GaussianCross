@@ -15,6 +15,8 @@ ACM MM2025
 
 </div>
 
+**We have released the full GaussianCross training code. We will release a PTv3-based version of GaussianCross soon.**
+
 ## :memo: To-Do List
 - [x] Environment installation instructions.
 - [x] Instructions for processing (pretraining) dataset.
