@@ -24,6 +24,13 @@ def main():
     args = default_argument_parser().parse_args()
     cfg = default_config_parser(args.config_file, args.options)
 
+    if cfg.model.type == "GaussianCross":
+        # Initialize the CUDA renderer before spawning distributed workers.
+        from gsplat.cuda._backend import _C
+
+        if _C is None:
+            raise RuntimeError("GaussianCross pretraining requires the gsplat CUDA extension.")
+
     launch(
         main_worker,
         num_gpus_per_machine=args.num_gpus,

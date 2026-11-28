@@ -67,7 +67,7 @@ def default_argument_parser(epilog=None):
     Run on single machine:
         $ {sys.argv[0]} --num-gpus 8 --config-file cfg.yaml
     Change some config options:
-        $ {sys.argv[0]} --config-file cfg.yaml MODEL.WEIGHTS /path/to/weight.pth SOLVER.BASE_LR 0.001
+        $ {sys.argv[0]} --config-file cfg.yaml --options weight=weights/model.pth
     Run on multiple machines:
         (machine0)$ {sys.argv[0]} --machine-rank 0 --num-machines 2 --dist-url <URL> [--other-flags]
         (machine1)$ {sys.argv[0]} --machine-rank 1 --num-machines 2 --dist-url <URL> [--other-flags]

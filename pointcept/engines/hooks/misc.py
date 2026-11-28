@@ -392,7 +392,7 @@ class RuntimeProfiler(HookBase):
 
 
 @HOOKS.register_module()
-class RuntimeProfilerV2(HookBase):
+class RuntimeTraceProfiler(HookBase):
     def __init__(
         self,
         interrupt=False,

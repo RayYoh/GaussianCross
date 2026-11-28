@@ -8,3 +8,4 @@ from .sparse_unet import *
 from .point_group import *
 
 # Pretraining
+from .gaussiancross import GaussianCross

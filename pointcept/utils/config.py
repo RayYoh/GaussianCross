@@ -83,13 +83,10 @@ class Config:
         >>> cfg.b.b1
         [0, 1]
         >>> cfg = Config.fromfile('tests/data/config/a.py')
-        >>> cfg.filename
-        "/home/kchen/projects/mmcv/tests/data/config/a.py"
+        >>> cfg.filename.endswith("tests/data/config/a.py")
+        True
         >>> cfg.item4
         'test'
-        >>> cfg
-        "Config [path: /home/kchen/projects/mmcv/tests/data/config/a.py]: "
-        "{'item1': [1, 2], 'item2': {'a': 0}, 'item3': True, 'item4': 'test'}"
     """
 
     @staticmethod

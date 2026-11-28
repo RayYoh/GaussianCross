@@ -1,4 +1,3 @@
-
 import io
 import cv2
 import numpy as np
@@ -142,7 +141,7 @@ def imfrombytes(content: bytes,
         ndarray: Loaded image array.
 
     Examples:
-        >>> img_path = '/path/to/img.jpg'
+        >>> img_path = 'data/example.jpg'
         >>> with open(img_path, 'rb') as f:
         >>>     img_buff = f.read()
         >>> img = mmcv.imfrombytes(img_buff)
@@ -179,14 +178,3 @@ def imfrombytes(content: bytes,
         if flag == IMREAD_COLOR and channel_order == 'rgb':
             cv2.cvtColor(img, cv2.COLOR_BGR2RGB, img)
         return img
-    
-if __name__ == '__main__':
-    img_path = "/home/ray/3DSeg/PonderV2/data/scannet/rgbd/scene0000_00/color/0.jpg"
-    img_buff = load_bytes(img_path)
-    img = imfrombytes(img_buff, flag='color', channel_order='rgb')
-    print(img.shape)
-
-    depth_path = "/home/ray/3DSeg/PonderV2/data/scannet/rgbd/scene0000_00/depth/0.png"
-    depth_buff = load_bytes(depth_path)
-    depth = imfrombytes(depth_buff, flag='grayscale')
-    print(depth.shape)

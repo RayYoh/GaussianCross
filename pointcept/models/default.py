@@ -59,8 +59,7 @@ class DefaultSegmentorV2(nn.Module):
     def forward(self, input_dict, return_point=False):
         point = Point(input_dict)
         point = self.backbone(point)
-        # Backbone added after v1.5.0 return Point instead of feat and use DefaultSegmentorV2
-        # TODO: remove this part after make all backbone return Point only.
+        # Backbones can return a Point with its pooling hierarchy or a tensor of features.
         if isinstance(point, Point):
             while "pooling_parent" in point.keys():
                 assert "pooling_inverse" in point.keys()
